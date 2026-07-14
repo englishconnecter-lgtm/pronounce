@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ESL Connect | Interactive Pronunciation Maze: /ɒ/</title>
+<style>
+:root{--blue:#0b2f5b;--blue2:#123f73;--yellow:#fff9c4;--gold:#f4d35e;--bg:#f4f7fb;--card:#fff;--ink:#1f2937;--line:#d9e2ef;--green:#1f8a5b;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:22px 24px 26px;border-bottom:6px solid var(--gold)}
+.header-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center}
+.logo{width:88px;height:88px;background:white;border:3px solid var(--yellow);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--blue);font-weight:900;font-size:14px;line-height:1.05;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+h1{margin:0;font-size:32px}.subtitle{margin:7px 0 0;color:#e8eef8;font-size:16px}
+.level{display:inline-block;background:var(--yellow);color:var(--blue);font-weight:800;border-radius:999px;padding:5px 13px;margin-top:10px}
+.wrap{max-width:1120px;margin:22px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(11,47,91,.08);margin-bottom:18px}
+h2{color:var(--blue);margin:0 0 10px;font-size:25px}
+.instructions{background:#fffdf0;border-left:5px solid var(--gold);padding:14px 16px;border-radius:12px;margin:14px 0}
+.target-box{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.badge{background:var(--blue);color:white;border-radius:999px;padding:8px 13px;font-weight:800}
+.maze-wrap{overflow-x:auto;padding-bottom:8px}
+.maze{display:grid;grid-template-columns:repeat(6,minmax(118px,1fr));gap:10px;min-width:760px;margin-top:18px}
+.cell{min-height:88px;border:2px solid var(--line);border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.15s ease;padding:10px;text-align:center;user-select:none}
+.cell:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(11,47,91,.13);border-color:var(--blue)}
+.word{font-size:21px;font-weight:900;color:var(--blue)}
+.sound{margin-top:5px;font-size:13px;color:#5f6b7a;font-weight:700}
+.start{background:var(--yellow);border-color:var(--gold)}
+.finish{background:#eef7f2;border-color:var(--green)}
+.correct{background:#e8f7ee!important;border-color:var(--green)!important;color:#145c3d!important}
+.correct .word{color:#145c3d}
+.wrong{background:#fff1f1!important;border-color:var(--red)!important;color:#7a1b12!important}
+.wrong .word{color:#7a1b12}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feedback{font-weight:900;margin-top:14px;min-height:28px;font-size:17px}
+.ok{color:var(--green)}.bad{color:var(--red)}
+button{border:0;background:var(--blue);color:white;border-radius:11px;padding:10px 14px;font-weight:800;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:var(--gold);color:var(--blue)}
+.list{margin:8px 0 0;padding-left:20px}
+.answer-key{display:none;background:#f8fbff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.answer-key.show{display:block}
+input[type=text]{width:100%;border:1px solid #b9c7d8;border-radius:9px;padding:9px;font-size:15px}
+.footer{margin-top:26px;padding:18px 20px;text-align:center;background:var(--blue);color:#fff;border-top:5px solid var(--gold)}
+.footer a{color:var(--gold);font-weight:800;text-decoration:none}
+@media(max-width:820px){.header-inner{grid-template-columns:1fr}h1{font-size:26px}.panel{grid-template-columns:1fr}}
+</style>
+
+
+
+
+
+
+<style id="eslc-human-voice-style">
+.cell.start,.cell.finish,.start,.finish{pointer-events:none!important;cursor:default!important}
+.cell.start:hover,.cell.finish:hover,.start:hover,.finish:hover{transform:none!important}
+.soundable-word,.cell:not(.start):not(.finish){cursor:pointer}
+.cell.playing,.soundable-word.playing{outline:4px solid #f4d35e!important;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="https://www.eslconnect.net/" target="_blank" rel="noopener">ESL<br>CONNECT</a>
+    <div>
+      <h1>Interactive Pronunciation Maze</h1>
+      <p class="subtitle">Follow the words with the same target sound. Click each square to check your answer.</p>
+      <span class="level">A2–B1 Pronunciation · /ɒ/ sound · Maze Challenge</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="card">
+    <h2>Start here</h2>
+    <div class="instructions">
+      Your target sound is <strong>/ɒ/</strong>, like in <strong>hot</strong>, <strong>clock</strong>, <strong>box</strong> and <strong>dog</strong>.
+      Start at <strong>START</strong> and click only the words with the same /ɒ/ sound. Correct squares turn green. Wrong squares turn red.
+    </div>
+    <div class="target-box">
+      <span class="badge">Target sound: /ɒ/</span>
+      <span class="badge">Goal: Reach FINISH</span>
+      <span class="badge">Path words: 10</span>
+    </div>
+    <button onclick="resetMaze()">Reset maze</button>
+<div id="feedback" class="feedback"></div>
+  </section>
+
+  <section class="card">
+    <h2>Pronunciation Maze</h2>
+    <div class="maze-wrap">
+      <div class="maze">
+        <div class="cell start path" data-answer="true"><div class="word">START</div><div class="sound">/ɒ/ path</div></div>
+        <div class="cell path" data-answer="true"><div class="word">hot</div><div class="sound">/ɒ/</div></div>
+        <div class="cell" data-answer="false"><div class="word">hat</div><div class="sound">/æ/</div></div>
+        <div class="cell" data-answer="false"><div class="word">hut</div><div class="sound">/ʌ/</div></div>
+        <div class="cell" data-answer="false"><div class="word">heat</div><div class="sound">/iː/</div></div>
+        <div class="cell" data-answer="false"><div class="word">hide</div><div class="sound">/aɪ/</div></div>
+
+        <div class="cell" data-answer="false"><div class="word">cup</div><div class="sound">/ʌ/</div></div>
+        <div class="cell path" data-answer="true"><div class="word">clock</div><div class="sound">/ɒ/</div></div>
+        <div class="cell path" data-answer="true"><div class="word">box</div><div class="sound">/ɒ/</div></div>
+        <div class="cell" data-answer="false"><div class="word">books</div><div class="sound">/ʊ/</div></div>
+        <div class="cell" data-answer="false"><div class="word">beach</div><div class="sound">/iː/</div></div>
+        <div class="cell" data-answer="false"><div class="word">bus</div><div class="sound">/ʌ/</div></div>
+
+        <div class="cell" data-answer="false"><div class="word">pen</div><div class="sound">/e/</div></div>
+        <div class="cell" data-answer="false"><div class="word">pan</div><div class="sound">/æ/</div></div>
+        <div class="cell path" data-answer="true"><div class="word">dog</div><div class="sound">/ɒ/</div></div>
+        <div class="cell path" data-answer="true"><div class="word">shop</div><div class="sound">/ɒ/</div></div>
+        <div class="cell" data-answer="false"><div class="word">sheep</div><div class="sound">/iː/</div></div>
+        <div class="cell" data-answer="false"><div class="word">ship</div><div class="sound">/ɪ/</div></div>
+
+        <div class="cell" data-answer="false"><div class="word">green</div><div class="sound">/iː/</div></div>
+        <div class="cell" data-answer="false"><div class="word">go</div><div class="sound">/əʊ/</div></div>
+        <div class="cell" data-answer="false"><div class="word">cat</div><div class="sound">/æ/</div></div>
+        <div class="cell path" data-answer="true"><div class="word">stop</div><div class="sound">/ɒ/</div></div>
+        <div class="cell path" data-answer="true"><div class="word">rock</div><div class="sound">/ɒ/</div></div>
+        <div class="cell" data-answer="false"><div class="word">run</div><div class="sound">/ʌ/</div></div>
+
+        <div class="cell" data-answer="false"><div class="word">seat</div><div class="sound">/iː/</div></div>
+        <div class="cell" data-answer="false"><div class="word">sit</div><div class="sound">/ɪ/</div></div>
+        <div class="cell" data-answer="false"><div class="word">red</div><div class="sound">/e/</div></div>
+        <div class="cell" data-answer="false"><div class="word">phone</div><div class="sound">/əʊ/</div></div>
+        <div class="cell path" data-answer="true"><div class="word">not</div><div class="sound">/ɒ/</div></div>
+        <div class="cell path finish" data-answer="true"><div class="word">FINISH</div><div class="sound">/ɒ/ path</div></div>
+      </div>
+    </div>
+</section>
+
+  <section class="card">
+    <h2>Follow-up practice</h2>
+    <div class="panel">
+      <div>
+        <h3>Mini challenge</h3>
+        <p>Write three more words with the /ɒ/ sound.</p>
+        <input type="text" placeholder="Example: lot, job, sock">
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">ESL Connect - <a href="mailto:englishconnecter@gmail.com">Contact Us</a></footer>
+
+<script>
+const cells = document.querySelectorAll('.cell');
+const feedback = document.getElementById('feedback');
+
+cells.forEach(cell => {
+  cell.addEventListener('click', () => {
+    if (cell.classList.contains('correct') || cell.classList.contains('wrong')) return;
+    const isCorrect = cell.dataset.answer === "true";
+    if (isCorrect) {
+      cell.classList.add('correct');
+      if (cell.classList.contains('finish')) {
+        feedback.textContent = "Excellent! You completed the pronunciation maze.";
+        feedback.className = "feedback ok";
+      } else {
+        feedback.textContent = "Correct. Keep following the /ɒ/ sound.";
+        feedback.className = "feedback ok";
+      }
+    } else {
+      cell.classList.add('wrong');
+      feedback.textContent = "Not this sound. Try to stay on the /ɒ/ path.";
+      feedback.className = "feedback bad";
+    }
+  });
+});
+
+function resetMaze(){
+  cells.forEach(cell => cell.classList.remove('correct','wrong'));
+  feedback.textContent = "";
+  feedback.className = "feedback";
+}
+</script>
+
+
+
+
+
+
+<script id="eslc-human-voice-script">
+(function(){
+  let preferredVoice=null;
+  function chooseVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    const voices=window.speechSynthesis.getVoices()||[];
+    if(!voices.length) return null;
+    const names=['Google UK English Female','Google UK English Male','Microsoft Sonia Online','Microsoft Ryan Online','Microsoft Libby Online','Samantha','Daniel','Serena','Moira','Karen','Google US English'];
+    for(const name of names){
+      const v=voices.find(x=>(x.name||'').toLowerCase().includes(name.toLowerCase()));
+      if(v) return v;
+    }
+    return voices.find(v=>/^en-GB/i.test(v.lang||'') && /female|sonia|libby|serena|samantha|moira|karen/i.test(v.name||'')) ||
+           voices.find(v=>/^en-GB/i.test(v.lang||'')) ||
+           voices.find(v=>/^en-US/i.test(v.lang||'')) ||
+           voices.find(v=>/^en/i.test(v.lang||'')) ||
+           voices[0];
+  }
+  function cleanWord(text){
+    return (text||'').replace(/[🔊✓✗]/g,'').replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
+  }
+  function refreshVoice(){ preferredVoice=chooseVoice(); }
+  window.eslcSpeakWord=function(text,el){
+    const word=cleanWord(text);
+    if(!word || !('speechSynthesis' in window)) return;
+    refreshVoice();
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(word);
+    if(preferredVoice){ u.voice=preferredVoice; u.lang=preferredVoice.lang||'en-GB'; }
+    else { u.lang='en-GB'; }
+    u.rate=0.72;
+    u.pitch=1.03;
+    u.volume=1;
+    if(el){
+      el.classList.add('playing');
+      u.onend=function(){el.classList.remove('playing')};
+      u.onerror=function(){el.classList.remove('playing')};
+    }
+    setTimeout(function(){ window.speechSynthesis.speak(u); },60);
+  };
+  function init(){
+    document.querySelectorAll('.start,.finish,[data-word="START"],[data-word="FINISH"]').forEach(function(el){
+      el.style.pointerEvents='none';
+      el.style.cursor='default';
+      el.removeAttribute('tabindex');
+      el.removeAttribute('role');
+      el.removeAttribute('title');
+      el.setAttribute('aria-disabled','true');
+    });
+    const selectors=['.maze td','.maze-cell','.cell','.word','.grid td','.pronunciation-maze td','button[data-word]','[data-word]','.maze button','.maze-grid button'];
+    document.querySelectorAll(selectors.join(',')).forEach(function(el){
+      if(el.classList.contains('start')||el.classList.contains('finish')) return;
+      const word=cleanWord(el.getAttribute('data-word')||el.getAttribute('data-speak')||el.textContent);
+      if(!word||word==='START'||word==='FINISH'||word.length>40||!/^[A-Za-z][A-Za-z' -]{0,38}$/.test(word)) return;
+      el.classList.add('soundable-word');
+      el.setAttribute('data-speak',word);
+      el.setAttribute('role','button');
+      el.setAttribute('tabindex','0');
+      el.setAttribute('title','Click to hear pronunciation');
+      if(!el.dataset.humanSoundAttached){
+        el.dataset.humanSoundAttached='true';
+        el.addEventListener('click',function(){ window.eslcSpeakWord(word,el); },true);
+        el.addEventListener('keydown',function(e){
+          if(e.key==='Enter'||e.key===' '){
+            e.preventDefault();
+            window.eslcSpeakWord(word,el);
+          }
+        },true);
+      }
+    });
+  }
+  if('speechSynthesis' in window){
+    refreshVoice();
+    window.speechSynthesis.onvoiceschanged=refreshVoice;
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
+})();
+</script>
+</body>
+</html>
